@@ -467,16 +467,8 @@ const JobMatcher = ({ resumeData, onTrackJob, onStartPrep }) => {
               </div>
             )}
             {!loading && jobs.length > 0 ? sortJobs(jobs).map((job) => {
-              const isSaved = savedJobs.some(j => j.id === job.id);
               return (
-              <div key={job.id} className="bg-white/10 backdrop-blur-lg border border-white/10 rounded-2xl p-6 relative">
-                <button
-                  onClick={() => toggleSaveJob(job)}
-                  className="absolute top-4 right-4 text-2xl hover:scale-110 transition-transform"
-                  title={isSaved ? 'Remove from saved' : 'Save job'}
-                >
-                  {isSaved ? '❤️' : '🤍'}
-                </button>
+              <div key={job.id} className="bg-white/10 backdrop-blur-lg border border-white/10 rounded-2xl p-6">
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                   <div className="flex-1">
                     <div className="flex items-center gap-3 mb-2">

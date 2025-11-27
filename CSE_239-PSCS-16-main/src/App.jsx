@@ -5,7 +5,6 @@ import JobMatcher from './components/JobMatcher';
 import HowItWorks from './components/HowItWorks';
 import Features from './components/Features';
 import SDGSection from './components/SDGSection';
-import QuickActions from './components/QuickActions';
 import AboutTeam from './components/AboutTeam';
 import Footer from './components/Footer';
 import CustomTranslate from './components/CustomTranslate';
@@ -19,7 +18,6 @@ import InterviewPrep from './components/InterviewPrep';
 import SuccessStories from './components/SuccessStories';
 import ResourceLibrary from './components/ResourceLibrary';
 import MyProfile from './components/MyProfile';
-import { degrees } from './data/mockData';
 
 function App() {
   const chatWidgetRef = useRef(null);
@@ -144,11 +142,8 @@ function App() {
         />
         <HowItWorks />
         <Features />
-        <QuickActions onResumeUploaded={handleResumeUploaded} />
-        <SavedJobs />
         <JobAlerts />
         <InterviewPrep />
-        <ResourceLibrary />
         <SuccessStories />
         <SDGSection />
         <AboutTeam />

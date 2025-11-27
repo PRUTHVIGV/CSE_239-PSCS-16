@@ -9,7 +9,7 @@ const Navbar = ({ onLogout }) => {
     { icon: Home, label: 'Home', href: '#' },
     { icon: Briefcase, label: 'Jobs', href: '#job-matcher' },
     { icon: Bell, label: 'Alerts', href: '#job-alerts' },
-    { icon: BookOpen, label: 'Resources', href: '#resources' },
+    { icon: BookOpen, label: 'Interview Prep', href: '#interview-prep' },
     { icon: UserCircle, label: 'Profile', href: '#my-profile' }
   ];
 

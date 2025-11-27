@@ -3,8 +3,12 @@ import { Bell, Mail, CheckCircle } from 'lucide-react';
 
 const JobAlerts = () => {
   const [alerts, setAlerts] = useState(() => {
-    const saved = localStorage.getItem('cv_job_alerts');
-    return saved ? JSON.parse(saved) : [];
+    try {
+      const saved = localStorage.getItem('cv_job_alerts');
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
   });
   const [newAlert, setNewAlert] = useState({ email: '', keywords: '', frequency: 'daily' });
   const [showSuccess, setShowSuccess] = useState(false);
@@ -33,7 +37,7 @@ const JobAlerts = () => {
   };
 
   return (
-    <section className="py-20 px-4 bg-midnight-950">
+    <section id="job-alerts" className="py-20 px-4 bg-midnight-950">
       <div className="max-w-4xl mx-auto">
         <div className="text-center mb-12">
           <Bell size={48} className="text-accent-400 mx-auto mb-4" />

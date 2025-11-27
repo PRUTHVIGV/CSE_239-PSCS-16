@@ -1,5 +1,55 @@
 import React, { useState } from 'react';
-import { BookOpen, Video, FileText, CheckCircle } from 'lucide-react';
+import { BookOpen, Video, FileText, CheckCircle, Download } from 'lucide-react';
+import { degrees, examPapersByDegree } from '../data/mockData';
+
+const SamplePapersSection = () => {
+  const [selectedDegree, setSelectedDegree] = useState('BE_CSE');
+  const papers = examPapersByDegree[selectedDegree] || [];
+
+  return (
+    <div>
+      <div className="bg-white/10 backdrop-blur-lg border border-white/10 rounded-xl p-6 mb-6">
+        <label className="block text-white font-medium mb-3">Select Your Degree</label>
+        <select
+          value={selectedDegree}
+          onChange={(e) => setSelectedDegree(e.target.value)}
+          className="w-full border border-white/20 bg-white/5 text-white rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary-400"
+        >
+          {degrees.map(d => (
+            <option key={d.value} value={d.value}>{d.label}</option>
+          ))}
+        </select>
+      </div>
+
+      <div className="bg-white/10 backdrop-blur-lg border border-white/10 rounded-xl p-6">
+        <h4 className="text-xl font-semibold text-white mb-4">Available Papers ({papers.length})</h4>
+        {papers.length === 0 ? (
+          <p className="text-white/70 text-center py-8">No papers available for this degree</p>
+        ) : (
+          <div className="space-y-3 max-h-96 overflow-y-auto">
+            {papers.map((paper, idx) => (
+              <div key={idx} className="bg-white/5 border border-white/10 rounded-xl p-4 flex items-center justify-between hover:bg-white/10 transition-colors">
+                <div className="flex-1">
+                  <div className="text-white font-medium mb-1">{paper.title}</div>
+                  <div className="text-sm text-white/60">{paper.type}</div>
+                </div>
+                <a
+                  href={paper.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-primary-500 hover:bg-primary-600 text-white px-4 py-2 rounded-lg text-sm flex items-center gap-2 transition-colors ml-4"
+                >
+                  <Download size={16} />
+                  View
+                </a>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
 
 const InterviewPrep = () => {
   const [selectedCategory, setSelectedCategory] = useState('general');
@@ -78,13 +128,15 @@ const InterviewPrep = () => {
           {resources.map((resource, idx) => (
             <div 
               key={idx} 
-              onClick={() => setSelectedResource(selectedResource === resource.title ? null : resource.title)}
-              className="bg-white/10 backdrop-blur-lg border border-white/10 rounded-2xl p-6 text-center hover:border-accent-400/50 transition-all cursor-pointer transform hover:scale-105"
+              className="bg-white/10 backdrop-blur-lg border border-white/10 rounded-2xl p-6 text-center hover:border-accent-400/50 transition-all"
             >
               <resource.icon size={40} className={`${resource.color} mx-auto mb-4`} />
               <h3 className="text-lg font-semibold text-white mb-2">{resource.title}</h3>
-              <p className="text-white/60 text-sm">{resource.desc}</p>
-              <button className="mt-4 bg-accent-500 text-midnight-950 px-4 py-2 rounded-lg text-sm font-semibold hover:bg-accent-600 transition-colors">
+              <p className="text-white/60 text-sm mb-4">{resource.desc}</p>
+              <button 
+                onClick={() => setSelectedResource(selectedResource === resource.title ? null : resource.title)}
+                className="bg-accent-500 text-midnight-950 px-4 py-2 rounded-lg text-sm font-semibold hover:bg-accent-600 transition-colors"
+              >
                 {selectedResource === resource.title ? 'Hide' : 'View'}
               </button>
             </div>
@@ -112,65 +164,25 @@ const InterviewPrep = () => {
               </div>
             )}
             {selectedResource === 'Sample Papers' && (
-              <div>
-                <div className="bg-accent-500/20 border border-accent-400/30 rounded-xl p-6 mb-6 text-center">
-                  <p className="text-accent-100 font-semibold mb-3">📥 Access Full Paper Library</p>
-                  <a
-                    href="#resources"
-                    className="inline-flex items-center gap-2 bg-accent-500 text-midnight-950 px-6 py-3 rounded-lg hover:bg-accent-600 transition-colors font-semibold"
-                  >
-                    <FileText size={20} />
-                    Go to Resource Library
-                  </a>
-                </div>
-                <div className="grid md:grid-cols-2 gap-4">
-                  {resources[1].content.map((paper, idx) => (
-                    <div key={idx} className="bg-white/5 border border-white/10 rounded-xl p-6">
-                      <h4 className="text-lg font-semibold text-white mb-2">{paper.name}</h4>
-                      <p className="text-white/60 text-sm mb-4">Topics: {paper.topics}</p>
-                      <a
-                        href="#resources"
-                        className="inline-flex items-center gap-2 bg-primary-500 text-white px-4 py-2 rounded-lg hover:bg-primary-600 transition-colors text-sm"
-                      >
-                        <FileText size={16} />
-                        View Papers
-                      </a>
-                    </div>
-                  ))}
-                </div>
-              </div>
+              <SamplePapersSection />
             )}
             {selectedResource === 'Study Materials' && (
-              <div>
-                <div className="bg-accent-500/20 border border-accent-400/30 rounded-xl p-6 mb-6 text-center">
-                  <p className="text-accent-100 font-semibold mb-3">📚 Access Full Study Library</p>
-                  <a
-                    href="#resources"
-                    className="inline-flex items-center gap-2 bg-accent-500 text-midnight-950 px-6 py-3 rounded-lg hover:bg-accent-600 transition-colors font-semibold"
-                  >
-                    <BookOpen size={20} />
-                    Go to Resource Library
-                  </a>
-                </div>
-                <div className="grid md:grid-cols-2 gap-4">
-                  {resources[2].content.map((material, idx) => (
-                    <div key={idx} className="bg-white/5 border border-white/10 rounded-xl p-6">
-                      <div className="flex items-start gap-3">
-                        <BookOpen className="text-green-400 mt-1" size={24} />
-                        <div>
-                          <h4 className="text-lg font-semibold text-white mb-2">{material.topic}</h4>
-                          <p className="text-white/60 text-sm">{material.desc}</p>
-                          <a
-                            href="#resources"
-                            className="mt-3 inline-block bg-green-500/20 text-green-300 px-4 py-2 rounded-lg hover:bg-green-500/30 transition-colors text-sm"
-                          >
-                            Access Notes
-                          </a>
+              <div className="grid md:grid-cols-2 gap-4">
+                {resources[2].content.map((material, idx) => (
+                  <div key={idx} className="bg-white/5 border border-white/10 rounded-xl p-6 hover:bg-white/10 transition-colors">
+                    <div className="flex items-start gap-3">
+                      <BookOpen className="text-green-400 mt-1" size={24} />
+                      <div className="flex-1">
+                        <h4 className="text-lg font-semibold text-white mb-2">{material.topic}</h4>
+                        <p className="text-white/60 text-sm mb-3">{material.desc}</p>
+                        <div className="flex gap-2 mt-3">
+                          <span className="bg-green-500/20 text-green-300 px-3 py-1 rounded-full text-xs">Free</span>
+                          <span className="bg-blue-500/20 text-blue-300 px-3 py-1 rounded-full text-xs">Updated 2024</span>
                         </div>
                       </div>
                     </div>
-                  ))}
-                </div>
+                  </div>
+                ))}
               </div>
             )}
           </div>
